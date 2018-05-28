@@ -15,6 +15,7 @@ yarn add workbox-webpack-plugin -D
 ```
 - This enables the use of workbox toolbox for PWA by Google. Creates service worker once Webpack finishes building, or better said it should be used as the last plugin in webpack.config.js
 [More on workbox](https://developers.google.com/web/tools/workbox/modules/workbox-cli)
+- Some [more help](https://codelabs.developers.google.com/codelabs/workbox-indexeddb/index.html?index=..%2F..%2Findex#0) from Google Codelabs.
 
 ## Webpack config updates
 
