@@ -42,3 +42,34 @@ const copyWebpackPlugin = new CopyWebpackPlugin(
 ```
 - This will transfer static files such as the **manifest.json** file and all of the icons for functional PWA.
 - I'm using **InjectManifest** workbox function because I have created a service worker base file under **src/sw.js**.
+
+- **Removed extract-text-webpack-plugin** in favor of [isomorphic-style-loader](https://github.com/kriasoft/isomorphic-style-loader), this way you get the critical CSS needed for the current route (page) extracted as style in the head tag.
+
+```
+npm un extract-text-webpack-plugin
+npm i -D isomorphic-style-loader
+
+# Or with yarn
+yarn remove extract-text-webpack-plugin
+yarn add isomorphic-style-loader -D
+```
+
+- Then update the **webpack.config.js** file by removing extractTextPlugin.extract with the fallback option and instead have the CSS loaders set as:
+
+```
+use: [
+  'isomorphic-style-loader',
+   {
+     loader: 'css-loader',
+     options: {
+       modules: true,
+       importLoaders: 2, // postcss and sass
+       localIdentName: '[name]___[local]___[hash:base64:5]'
+     }
+   },
+   'postcss-loader',
+   'sass-loader'
+]
+```
+
+- In order for the isomorphic style loader to work, you have to create a **HOC ContextProvider** (as explained in [this SO answer](https://stackoverflow.com/a/39406504/9670269)) as a wrapper for the App component or if you use CSS file in App, wrap the App component inside index.js
